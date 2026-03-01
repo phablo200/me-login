@@ -1,0 +1,37 @@
+name: me_login
+description: Shared login package for Flutter apps (sign-in, sign-up, forgot-password).
+publish_to: 'none'
+
+version: 1.0.0
+
+environment:
+  sdk: '>=3.0.3 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  go_router: ^14.6.2
+  http: ^1.1.0
+  connectivity_plus: ^7.0.0
+  flashcard_ds:
+    path: ../flashcard_ds
+  flutter_dotenv: ^6.0.0
+  url_launcher: ^6.3.2
+  google_fonts: ^6.3.2
+  shared_preferences: ^2.2.0
+
+flutter:
+  generate: true
+  assets:
+    - lib/assets/logo_me_brain.png
+    - lib/assets/github_icon.png
+    - lib/assets/google_icon.png
+    - .env
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
