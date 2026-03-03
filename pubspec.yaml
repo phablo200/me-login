@@ -17,7 +17,10 @@ dependencies:
   http: ^1.1.0
   connectivity_plus: ^7.0.0
   flashcard_ds:
-    path: ../flashcard_ds
+    git:
+      url: "git@github.com:phablo200/flashcard_ds.git"
+      ref: "v1.19.0"
+      path: "."
   flutter_dotenv: ^6.0.0
   url_launcher: ^6.3.2
   google_fonts: ^6.3.2

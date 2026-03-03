@@ -116,9 +116,11 @@ packages:
   flashcard_ds:
     dependency: "direct main"
     description:
-      path: "../flashcard_ds"
-      relative: true
-    source: path
+      path: "."
+      ref: "v1.19.0"
+      resolved-ref: "14d5135c036a0cad1cd1dd4aa4fb90ddc05751b9"
+      url: "git@github.com:phablo200/flashcard_ds.git"
+    source: git
     version: "1.17.0"
   flutter:
     dependency: "direct main"
