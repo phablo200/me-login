@@ -4,8 +4,9 @@ import 'package:me_login/l10n/app_localizations.dart';
 
 class LoginDesktopInfo extends StatelessWidget {
   final String? logoPath;
+  final String? loginMessage;
 
-  const LoginDesktopInfo({super.key, this.logoPath});
+  const LoginDesktopInfo({super.key, this.logoPath, this.loginMessage});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +33,7 @@ class LoginDesktopInfo extends StatelessWidget {
               const SizedBox(height: 48),
             ],
             Text(
-              l10n.loginMessage,
+              loginMessage ?? l10n.loginMessage,
               textAlign: TextAlign.center,
               style: textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w800,

@@ -84,7 +84,7 @@ class _MeLoginTestAppState extends State<MeLoginTestApp> {
       getBaseUrl: () => 'http://127.0.0.1:3005',
       setAuthorizationBearer: (token) => _bearerToken = token,
       getAuthorizationBearer: () => _bearerToken,
-      onLoginSuccess: (_) {
+      onLoginSuccess: ({required UserModel user, required bool rememberMe, required String password}) {
         if (mounted) {
           final l10n = AppLocalizations.of(context)!;
           ScaffoldMessenger.of(context).showSnackBar(

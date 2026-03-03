@@ -58,7 +58,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       widget.config.setAuthorizationBearer(user.token);
       setState(() => _isSaving = false);
       if (mounted) {
-        widget.config.onLoginSuccess(user);
+        widget.config.onLoginSuccess(user: user, rememberMe: false, password: '');
       }
     } catch (e) {
       if (!mounted) return;

@@ -48,6 +48,13 @@ class _SigninFormState extends State<SigninForm> {
   void _changeLogin(String? value) => inputLoginValue = value;
   void _changePassword(String? value) => inputPasswordValue = value;
 
+  void _submitLogin() {
+    if (widget.isSending) {
+      return;
+    }
+    _login(inputLoginValue, inputPasswordValue);
+  }
+
   @override
   void didUpdateWidget(SigninForm oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -96,7 +103,8 @@ class _SigninFormState extends State<SigninForm> {
             onChanged: _changeLogin,
             validator: (value) {
               if (value == null || value.isEmpty) return l10n.emailRequired;
-              if (!value.contains('@') || !value.contains('.')) return l10n.emailInvalid;
+              if (!value.contains('@') || !value.contains('.'))
+                return l10n.emailInvalid;
               return null;
             },
           ),
@@ -109,7 +117,8 @@ class _SigninFormState extends State<SigninForm> {
                 children: [
                   Text(
                     l10n.password,
-                    style: theme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                    style:
+                        theme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   DSLink(
                     text: l10n.forgotPassword,
@@ -126,9 +135,12 @@ class _SigninFormState extends State<SigninForm> {
                     placeholder: l10n.enterYourPassword,
                     onChanged: _changePassword,
                     isPassword: !_isPasswordVisible,
+                    onFieldSubmitted: (_) => _submitLogin(),
                     validator: (value) {
-                      if (value == null || value.isEmpty) return l10n.passwordRequired;
-                      if (value.trim().length < 4) return l10n.passwordMinLength;
+                      if (value == null || value.isEmpty)
+                        return l10n.passwordRequired;
+                      if (value.trim().length < 4)
+                        return l10n.passwordMinLength;
                       return null;
                     },
                   ),
@@ -173,9 +185,7 @@ class _SigninFormState extends State<SigninForm> {
           ),
           const SizedBox(height: DSAppSpacing.sm),
           DSElevatedButton(
-            onPressed: () {
-              if (!widget.isSending) _login(inputLoginValue, inputPasswordValue);
-            },
+            onPressed: _submitLogin,
             text: l10n.login,
             isLoading: widget.isSending,
           ),

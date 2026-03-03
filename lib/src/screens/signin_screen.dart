@@ -60,7 +60,9 @@ class _SignInScreenState extends State<SignInScreen> {
       if (user != null) {
         widget.config.setAuthorizationBearer(user.oneWeekToken);
         widget.controller.userCacheStorage.setUser(user);
-        if (mounted) widget.config.onLoginSuccess(user: user, rememberMe: rememberMe, password: password);
+        if (mounted)
+          widget.config.onLoginSuccess(
+              user: user, rememberMe: rememberMe, password: password);
         return;
       }
       if (!mounted) return;
@@ -76,7 +78,8 @@ class _SignInScreenState extends State<SignInScreen> {
       final user = await widget.controller.signIn(login, password);
       if (!mounted) return;
       setState(() => _isSending = false);
-      widget.config.onLoginSuccess(user: user, rememberMe: rememberMe, password: password);
+      widget.config.onLoginSuccess(
+          user: user, rememberMe: rememberMe, password: password);
     } catch (e) {
       if (!mounted) return;
       setState(() => _isSending = false);
@@ -93,11 +96,8 @@ class _SignInScreenState extends State<SignInScreen> {
       await widget.config.checkConnection?.call();
       final user = widget.controller.authenticatedUser;
       if (mounted && user != null) {
-        widget.config.onLoginSuccess(
-          user: user,
-          rememberMe: false,
-          password: ''
-        );
+        widget.config
+            .onLoginSuccess(user: user, rememberMe: false, password: '');
       }
     }
   }
@@ -128,7 +128,10 @@ class _SignInScreenState extends State<SignInScreen> {
                 color: Theme.of(context).brightness == Brightness.dark
                     ? colorScheme.surfaceContainerHighest.withOpacity(0.1)
                     : const Color(0xFFFFF8F5),
-                child: LoginDesktopInfo(logoPath: widget.config.logoPath),
+                child: LoginDesktopInfo(
+                  logoPath: widget.config.logoPath,
+                  loginMessage: widget.config.loginMessage,
+                ),
               ),
             ),
           Expanded(

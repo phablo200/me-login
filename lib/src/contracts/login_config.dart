@@ -25,6 +25,10 @@ class LoginConfig {
   /// The path to the logo asset to be displayed on the login screen.
   final String? logoPath;
 
+  /// Optional custom message shown on desktop login info panel.
+  /// When null, the default localized message from me_login is used.
+  final String? loginMessage;
+
   /// Optional initial values that will pre-fill the login form when the config loads.
   final String? initialLogin;
   final String? initialPassword;
@@ -42,6 +46,7 @@ class LoginConfig {
     this.devEmail,
     this.devPassword,
     this.logoPath,
+    this.loginMessage,
     this.initialLogin,
     this.initialPassword,
     this.initialRememberMe = false,

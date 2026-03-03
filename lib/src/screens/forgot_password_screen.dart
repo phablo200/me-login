@@ -32,7 +32,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     if (isAlreadyLogged) {
       await widget.config.checkConnection?.call();
       final user = widget.controller.authenticatedUser;
-      if (mounted && user != null) widget.config.onLoginSuccess(user);
+      if (mounted && user != null) widget.config.onLoginSuccess(user: user, rememberMe: false, password: '');
     }
   }
 
